@@ -1,0 +1,53 @@
+{
+  "name": "@agent-layer/crypto",
+  "version": "0.0.1",
+  "description": "Dependency-light cryptographic core for Agent Layer's encrypted personal-data vault.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-layer-mcp/agent-layer-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agent-layer-mcp/agent-layer-core/issues"
+  },
+  "homepage": "https://github.com/agent-layer-mcp/agent-layer-core#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.2.0",
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "^1.7.0",
+    "@scure/base": "^1.2.0",
+    "@scure/bip39": "^1.5.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^3.0.0"
+  }
+}
